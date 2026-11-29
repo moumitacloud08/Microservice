@@ -190,6 +190,10 @@ cloudconfig : 8071
  - java -jar target/accounts-0.0.1-SNAPSHOT.jar
  - Docker commnds
     - docker version
+	- docker build -t eazybytes/accounts:s4 . # -t tag
+	- docker build -t moumitaray/accounts:s4 .  #using own username
+	- docker images
+	- docker image inspect {ID}
 
 
 ## SECTION 6##
@@ -216,5 +220,17 @@ cloudconfig : 8071
    - http://localhost:8072/eazybank/accounts/api/create
    - http://localhost:8072/eazybank/loans/api/create
    - http://localhost:8072/eazybank/cards/api/create
+   
+## SECTION 11##
+
+  - https://grafana.com/
+  - https://grafana.com/oss/loki/ [All the logs will be stored in a centralized location called Loki]
+  - Tempo [Another product of Grafana, Tempo is going to leverage the Trace ID and Span ID  that our service generates]
+  [This Tempo product , it is going to visually show you how your request travelled our multiple services]
+  - Mimir [A Grafana product, responsible to accept all metrices from the services by using OTLP and store them at
+  a centralized location so that we can visualize all of them using Grafana]
+  - Grafana [Grafana is a UI component under Grafana ECO system]
+  - docker commnds
+    [docker run -d -p 3000:3000 -p 4317:4317 -p 4318:4318 grafana/otel-lgtm]
    
    
