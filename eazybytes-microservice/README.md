@@ -177,6 +177,20 @@ Learn how to create enterprise and production ready Microservices with Spring, S
 ## Ports ##
 cloudconfig : 8071
 
+## SECTION 4##
+ - Docker
+ - Open terminal in the intellij and navigate to accounts
+ - mvn -version
+ - mvn clean package
+ - Remove these from system variable and add path for jdk 21
+    -- C:\Program Files (x86)\Common Files\Oracle\Java\java8path
+    -- C:\Program Files (x86)\Common Files\Oracle\Java\javapath
+ - ./mvnw clean package  # alternative of mvn Commands
+ - mvn spring-boot:run
+ - java -jar target/accounts-0.0.1-SNAPSHOT.jar
+ - Docker commnds
+    - docker version
+
 
 ## SECTION 6##
 
