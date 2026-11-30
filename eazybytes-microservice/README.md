@@ -232,5 +232,14 @@ cloudconfig : 8071
   - Grafana [Grafana is a UI component under Grafana ECO system]
   - docker commnds
     [docker run -d -p 3000:3000 -p 4317:4317 -p 4318:4318 grafana/otel-lgtm]
+  - Grafana 
+     http://localhost:3000/ (admin/admin)
+	 
+## SECTION 12##
+ - Keycloak.org
+ - Docker commnds
+    - docker run -p 127.0.0.1:7080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin -v keycloak_data:/opt/Keycloak/data quay.io/keycloak/keycloak:26.8.2 start-dev
+ - http://127.0.0.1:7080/ [realm is like environments or boundary where you can create set of clients]
+
    
    
