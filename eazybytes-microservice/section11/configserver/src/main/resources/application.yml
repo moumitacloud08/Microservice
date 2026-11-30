@@ -31,6 +31,29 @@ management:
     health:
       probes:
         enabled: true
+  opentelemetry: #[Traces and logs travels through OpenTelemetry SDK]
+    resource-attributes:
+      service.name: ${spring.application.name}  #Service Name is the lable that tells you that it ia accounts trace
+      deployment.environment: "development"
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces  #[Traces related Info pushed by the services]
+  tracing:
+    sampling: #[Sampling decides what fraction of requests get to  traced]
+      probability: 1.0 #[I want 100% of my requests to be traced]
+  otlp:
+    metrics: #[Metrics ship through micrometer own OTLP registry]
+      export:
+        url: http://localhost:4318/v1/metrics
+        step: 10s #[Sends data every 10 secs]
+  metrics:
+    tags:
+      application: ${spring.application.name}  # [Tagging the metrics with this name]
 
 encrypt:
   key: "45D81EC1EF61DF9AD8D3E5BB397F9"
